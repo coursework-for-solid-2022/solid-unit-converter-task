@@ -1,35 +1,46 @@
 package org.patryk.converter.unit;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-public class UnitRegistry {
-    private static final UnitRegistry INSTANCE = new UnitRegistry();
+public class UnitRegistry implements UnitRegistryReadPort, UnitRegistryWritePort {
+    private final Map<String, UnitsPerBase> units = new HashMap<>();
 
-    private final Map<Class<? extends Convertable>, Map<String, Convertable>> unitsByType;
-
-    private UnitRegistry() {
-        unitsByType = new HashMap<>();
-    }
-
-    public static UnitRegistry getInstance() {
-        return INSTANCE;
-    }
-
-    public <T extends Convertable> void addUnit(Class<? extends BaseUnit> unitType, String name, T unit) {
-        Map<String, Convertable> units = unitsByType.computeIfAbsent(unitType, k -> new HashMap<>());
-        units.put(name, unit);
-    }
-
-    public <T extends Convertable> T getUnit(Class<T> unitType, String name) {
-        Map<String, Convertable> units = unitsByType.get(unitType);
-        if (units == null) {
-            throw new IllegalArgumentException("Unrecognized unit type: " + unitType.getName());
+    public void addUnit(String baseUnit, Convertable unit) {
+        if (units.get(baseUnit) != null) {
+            units.get(baseUnit).addUnit(unit);
+        } else {
+            units.put(baseUnit, new UnitsPerBase().addUnit(unit));
         }
-        T unit = unitType.cast(units.get(name));
-        if (unit == null) {
-            throw new IllegalArgumentException("Unrecognized unit name: " + name);
+    }
+
+    public Convertable getUnit(Class<? extends Convertable> unitType, String baseName, String name) {
+        UnitsPerBase convertibles = units.get(baseName);
+        if (convertibles != null) {
+            return convertibles.findByName(unitType, name);
+        } else {
+            throw new IllegalArgumentException("Unrecognized base unit: " + baseName);
         }
-        return unit;
+    }
+
+    static private class UnitsPerBase {
+        private final List<Convertable> units = new ArrayList<>();
+
+        UnitsPerBase addUnit(Convertable unit) {
+            units.add(unit);
+            return this;
+        }
+
+        Convertable findByName(Class<?> unitType, String name) {
+            for (Convertable unit : units) {
+                if (unit.getClass().equals(unitType) && unit.getName().equals(name)) {
+                    return unit;
+                }
+            }
+            throw new IllegalArgumentException("Unrecognized unit: " + unitType.getName() + " " + name);
+        }
+
     }
 }
