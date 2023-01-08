@@ -12,6 +12,7 @@ public class App {
         UnitConverter unitConverter = new UnitConverter();
         ConversionService conversionService = new ConversionService(unitRegistry, unitConverter);
 
+        // here we can easily add new units
         initLengthUnits(unitRegistry);
         initWeightUnits(unitRegistry);
 

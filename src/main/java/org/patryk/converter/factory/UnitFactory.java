@@ -10,6 +10,11 @@ public class UnitFactory {
         this.unitRegistry = unitRegistry;
     }
 
+    /**
+     * Factory method to create and register created unit
+     *
+     * @param unitFactory - reference to creator passed so that we can add new classes that implements Convertable interface
+     */
     public <T extends Convertable> T createUnit(String baseUnit, String name, double conversionFactor, ConvertableUnitFactory<T> unitFactory) {
         T unit = unitFactory.createUnit(conversionFactor, name);
         unitRegistry.addUnit(baseUnit, unit);
