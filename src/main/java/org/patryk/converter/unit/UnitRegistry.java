@@ -8,6 +8,7 @@ import java.util.Map;
 public class UnitRegistry implements UnitRegistryReadPort, UnitRegistryWritePort {
     private final Map<String, UnitsPerBase> units = new HashMap<>();
 
+    @Override
     public void addUnit(String baseUnit, Convertable unit) {
         if (units.get(baseUnit) != null) {
             units.get(baseUnit).addUnit(unit);
@@ -16,6 +17,7 @@ public class UnitRegistry implements UnitRegistryReadPort, UnitRegistryWritePort
         }
     }
 
+    @Override
     public Convertable getUnit(Class<? extends Convertable> unitType, String baseName, String name) {
         UnitsPerBase convertibles = units.get(baseName);
         if (convertibles != null) {
