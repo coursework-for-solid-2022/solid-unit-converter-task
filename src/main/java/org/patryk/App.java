@@ -17,7 +17,7 @@ public class App {
         initWeightUnits(unitRegistry);
 
         if (args.length != 3) {
-            System.out.println("Usage: java App <value> <unit_to_be_converted> <unit_after_convertion>");
+            System.out.println("Wrong usage, try: java App <value> <unit_to_be_converted> <unit_after_convertion>");
             return;
         }
 

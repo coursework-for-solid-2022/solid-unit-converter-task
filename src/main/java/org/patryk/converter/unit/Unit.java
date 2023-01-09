@@ -1,14 +1,11 @@
 package org.patryk.converter.unit;
 
+import lombok.Value;
+
+@Value
 public class Unit implements Convertable {
-    private final double conversionFactor;
-    private final String name;
-
-
-    public Unit(double conversionFactor, String name) {
-        this.conversionFactor = conversionFactor;
-        this.name = name;
-    }
+    double conversionFactor;
+    String name;
 
     @Override
     public String getName() {

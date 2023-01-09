@@ -2,20 +2,23 @@ package org.patryk.converter.unit;
 
 import lombok.Value;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
+@Value
 public class UnitRegistry implements UnitRegistryReadPort, UnitRegistryWritePort {
-    private final Map<String, UnitsPerBase> units = new HashMap<>();
+    Map<String, UnitsPerBase> units = new HashMap<>();
 
     @Override
     public void addUnit(String baseUnit, Convertable unit) {
         if (units.get(baseUnit) != null) {
             units.get(baseUnit).addUnit(unit);
         } else {
-            units.put(baseUnit, new UnitsPerBase().addUnit(unit));
+            UnitsPerBase unitsPerBase = new UnitsPerBase();
+            unitsPerBase.addUnit(unit);
+            units.put(baseUnit, unitsPerBase);
         }
     }
 
@@ -31,11 +34,10 @@ public class UnitRegistry implements UnitRegistryReadPort, UnitRegistryWritePort
 
     @Value
     static private class UnitsPerBase {
-        List<Convertable> units = new ArrayList<>();
+        Set<Convertable> units = new HashSet<>();
 
-        UnitsPerBase addUnit(Convertable unit) {
+        void addUnit(Convertable unit) {
             units.add(unit);
-            return this;
         }
 
         Convertable findByName(Class<?> unitType, String name) {
