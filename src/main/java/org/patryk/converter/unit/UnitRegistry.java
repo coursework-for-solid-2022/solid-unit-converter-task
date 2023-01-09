@@ -1,5 +1,7 @@
 package org.patryk.converter.unit;
 
+import lombok.Value;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,8 +29,9 @@ public class UnitRegistry implements UnitRegistryReadPort, UnitRegistryWritePort
         }
     }
 
+    @Value
     static private class UnitsPerBase {
-        private final List<Convertable> units = new ArrayList<>();
+        List<Convertable> units = new ArrayList<>();
 
         UnitsPerBase addUnit(Convertable unit) {
             units.add(unit);
