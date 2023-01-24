@@ -4,7 +4,9 @@ import org.patryk.converter.exception.FirstArgumentNotNumberException;
 import org.patryk.converter.exception.InvalidFormatOfArgumentsException;
 import org.patryk.converter.exception.InvalidNumberOfArgumentsException;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * Class responsible for validate arguments and parse them to designed format
@@ -27,11 +29,24 @@ public class CommandLineParser {
         }
     }
 
+    private void validateNumericArgument(String arg) {
+        if (!arg.matches(NUMERIC_INPUT_REGEX)) {
+            throw new FirstArgumentNotNumberException(arg);
+        }
+    }
+
+    private void validateCharacterArgument(String... arg) {
+        Predicate<String> equalToRegex = x -> x.matches(CHARACTER_INPUT_REGEX);
+        if (!Arrays.stream(arg).allMatch(equalToRegex)) {
+            throw new InvalidFormatOfArgumentsException(
+                    String.format("Unit arguments not valid {%s}", Arrays.toString(arg)));
+        }
+
+    }
+
     private double parseNumericArgument(String[] args) {
         String firstArgument = args[0];
-        if (!firstArgument.matches(NUMERIC_INPUT_REGEX)) {
-            throw new FirstArgumentNotNumberException(firstArgument);
-        }
+        validateNumericArgument(firstArgument);
         try {
             return Double.parseDouble(firstArgument);
         } catch (NumberFormatException e) {
@@ -42,11 +57,8 @@ public class CommandLineParser {
     private List<String> parseUnitArguments(String[] args) {
         String secondArgument = args[1];
         String thirdArgument = args[2];
-        if (secondArgument.matches(CHARACTER_INPUT_REGEX) && thirdArgument.matches(CHARACTER_INPUT_REGEX)) {
-            return List.of(secondArgument, thirdArgument);
-        }
-        throw new InvalidFormatOfArgumentsException(
-                String.format("Unit arguments not valid {%s, %s}", secondArgument, thirdArgument));
+        validateCharacterArgument(secondArgument, thirdArgument);
+        return List.of(secondArgument, thirdArgument);
     }
 
 }

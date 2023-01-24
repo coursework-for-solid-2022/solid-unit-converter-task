@@ -2,8 +2,8 @@ package org.patryk;
 
 import org.patryk.converter.comandline.CommandLineParser;
 import org.patryk.converter.comandline.InputArguments;
+import org.patryk.converter.comandline.UnitConversionService;
 import org.patryk.converter.domain.UnitRegistry;
-import org.patryk.converter.logic.UnitConversionService;
 
 public class App {
     public static void main(String[] args) {

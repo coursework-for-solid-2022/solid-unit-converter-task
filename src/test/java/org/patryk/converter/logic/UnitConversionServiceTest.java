@@ -3,6 +3,7 @@ package org.patryk.converter.logic;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.patryk.converter.comandline.InputArguments;
+import org.patryk.converter.comandline.UnitConversionService;
 import org.patryk.converter.domain.UnitRegistry;
 import org.patryk.converter.exception.UnrecognizedUnitConversionFlowException;
 

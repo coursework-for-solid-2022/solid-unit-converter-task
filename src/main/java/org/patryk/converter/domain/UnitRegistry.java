@@ -4,6 +4,7 @@ import lombok.Value;
 import org.patryk.converter.exception.UnrecognizedUnitConversionFlowException;
 
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Class that store all registered units. It provides a way to initialize predefined conversions and get desired operation.
@@ -19,10 +20,7 @@ public class UnitRegistry implements UnitRegistryReadPort {
     @Override
     public UnitConversionRatio getUnit(String conversionUnits) {
         UnitConversionRatio ratio = units.get(conversionUnits);
-        if (ratio != null) {
-            return ratio;
-        } else {
-            throw new UnrecognizedUnitConversionFlowException(conversionUnits);
-        }
+        return Optional.ofNullable(ratio)
+                .orElseThrow(() -> new UnrecognizedUnitConversionFlowException(conversionUnits));
     }
 }

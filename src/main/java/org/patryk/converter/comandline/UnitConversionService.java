@@ -1,7 +1,6 @@
-package org.patryk.converter.logic;
+package org.patryk.converter.comandline;
 
 import lombok.RequiredArgsConstructor;
-import org.patryk.converter.comandline.InputArguments;
 import org.patryk.converter.domain.ConvertingUnits;
 import org.patryk.converter.domain.UnitRegistryReadPort;
 
